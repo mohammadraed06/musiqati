@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المفضلة - موسيقاتي</title>
+    <link rel="stylesheet" href="modern-styles.css">
+    <style>
+        .favorites-section { padding: 4rem 0; min-height: 60vh; }
+        .favorites-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: var(--accent-primary); }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem;
+        }
+        .product-card {
+            background: var(--bg-primary); border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column;
+        }
+        .product-image { width: 100%; height: 200px; object-fit: cover; }
+        .product-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; flex-grow: 1; }
+        .product-name { font-weight: bold; font-size: 1.1rem; color: var(--text-primary); }
+        .product-price { font-size: 1.3rem; font-weight: bold; color: var(--accent-primary); }
+        .btn-remove {
+            background: #ff4757; color: white; padding: 0.8rem; border: none; border-radius: 8px;
+            cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s;
+        }
+        .btn-remove:hover { background: #ff6b81; }
+        
+        .empty-state { text-align: center; padding: 4rem; display: none; }
+        .empty-state h2 { color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .btn-store {
+            background: var(--accent-primary); color: white; padding: 1rem 2rem;
+            text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><h1>🎵 موسيقاتي</h1></div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" data-en="Store">المتجر</a></li>
+                <li><a href="favorites.html" class="active" data-en="Favorites">المفضلة</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+                <button class="lang-toggle" id="langToggle">EN</button>
+                <a href="favorites.html" class="favorites-btn" title="المفضلة">
+                    <span class="heart-icon">♡</span>
+                    <span class="badge" id="favCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="favorites-section">
+        <div class="container">
+            <h1 class="favorites-title" data-en="My Favorites">المفضلة الخاصة بي</h1>
+            
+            <div class="empty-state" id="emptyState">
+                <h2>♡</h2>
+                <h2 data-en="No favorite items yet">لا توجد عناصر مفضلة حتى الآن</h2>
+                <a href="store.html" class="btn-store" data-en="Go to Store">اذهب إلى المتجر</a>
+            </div>
+
+            <div class="products-grid" id="favoritesGrid"></div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script src="products-data.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            displayFavorites();
+        });
+
+        function formatPriceSafely(price) {
+            if (typeof app !== 'undefined' && app.currencyRates && app.currentCurrency) {
+                const rate = app.currencyRates[app.currentCurrency] || 1;
+                const symbol = app.currencySymbols[app.currentCurrency] || 'JOD';
+                return (price * rate).toFixed(2) + ' ' + symbol;
+            }
+            return price + ' JOD';
+        }
+
+        function displayFavorites() {
+            const favIds = JSON.parse(localStorage.getItem('favorites')) || [];
+            const allProducts = typeof getAllProducts === 'function' ? getAllProducts() : [];
+            const favProducts = allProducts.filter(p => favIds.includes(p.id));
+            
+            const grid = document.getElementById('favoritesGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (favProducts.length === 0) {
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+
+            grid.innerHTML = favProducts.map(product => {
+                const lang = (typeof app !== 'undefined') ? app.currentLang : 'ar';
+                const name = lang === 'en' ? (product.nameEn || product.nameAr) : (product.nameAr || product.nameEn);
+                const price = formatPriceSafely(product.price);
+
+                return `
+                    <div class="product-card">
+                        <img src="${product.image}" class="product-image">
+                        <div class="product-body">
+                            <h3 class="product-name">${name}</h3>
+                            <div class="product-price">${price}</div>
+                            <button class="btn-remove" onclick="removeFromFav('${product.id}')">
+                                ❌ <span data-en="Remove">إزالة من المفضلة</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof app !== 'undefined' && typeof app.applyLanguage === 'function') {
+                app.applyLanguage();
+            }
+        }
+
+        function removeFromFav(id) {
+            let favs = JSON.parse(localStorage.getItem('favorites')) || [];
+            favs = favs.filter(favId => favId !== id);
+            localStorage.setItem('favorites', JSON.stringify(favs));
+            
+            if (typeof app !== 'undefined') {
+                app.favorites = favs;
+                app.updateFavoritesCount();
+            }
+            
+            // إعادة رسم المنتجات
+            displayFavorites();
+        }
+    </script>
+</body>
+</html>

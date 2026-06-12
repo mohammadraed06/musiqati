@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر - موسيقاتي</title>
+    <link rel="stylesheet" href="modern-styles.css">
+    <style>
+        .store-section { padding: 2rem 0; }
+        .store-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .store-subtitle { color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem; }
+        .store-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+        .control-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .control-group label { font-weight: 600; color: var(--text-primary); font-size: 0.9rem; }
+        .control-group input, .control-group select {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        .control-group input:focus, .control-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .product-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            opacity: 1 !important; 
+            transform: translateY(0) !important;
+        }
+        .product-card:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+        }
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-image { transform: scale(1.05); }
+        .product-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; flex-grow: 1; }
+        .product-name { font-weight: bold; font-size: 1.1rem; color: var(--text-primary); min-height: 2.5rem; }
+        .product-category {
+            display: inline-block;
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            width: fit-content;
+        }
+        .product-rating { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+        .product-rating .stars { color: var(--warning); }
+        .product-price { font-size: 1.4rem; font-weight: bold; color: var(--accent-primary); }
+        .product-actions { display: flex; gap: 0.5rem; }
+        .product-actions button {
+            flex: 1; padding: 0.75rem; border: none; border-radius: 6px;
+            cursor: pointer; font-weight: 600; transition: all 0.3s ease; font-size: 0.9rem;
+        }
+        .action-primary { background: var(--accent-primary); color: white; }
+        .action-primary:hover { background: var(--accent-secondary); }
+        .action-secondary { background: var(--bg-secondary); color: var(--text-primary); border: 2px solid var(--border-color); }
+        .action-secondary:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        .empty-state { text-align: center; padding: 3rem; color: var(--text-secondary); }
+        .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+        @media (max-width: 768px) {
+            .store-section h1 { font-size: 2rem; }
+            .store-controls { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+            .product-image { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 موسيقاتي</h1>
+                <p class="tagline">منصة متخصصة في الآلات الموسيقية</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" class="active" data-en="Store">المتجر</a></li>
+                <li><a href="gifts.html" data-en="Gifts & Offers">الهدايا و العروض</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="about.html" data-en="About">من نحن</a></li>
+                <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
+                <button class="lang-toggle" id="langToggle" title="تغيير اللغة">EN</button>
+                <button class="currency-toggle" id="currencyToggle" title="تغيير العملة">JOD</button>
+                <a href="favorites.html" class="favorites-btn" title="المفضلة">
+                    <span class="heart-icon">♡</span>
+                    <span class="badge" id="favCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Store Section -->
+    <section class="store-section">
+        <div class="container">
+            <h1 data-en="MOSIQATI Store">متجر موسيقاتي</h1>
+            <p class="store-subtitle" data-en="Choose from our wide selection">اختر من تشكيلتنا الواسعة</p>
+
+            <!-- Controls -->
+            <div class="store-controls">
+                <div class="control-group">
+                    <label data-en="Search">البحث</label>
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج..." data-en-placeholder="Search product...">
+                </div>
+                <div class="control-group">
+                    <label data-en="Category">الفئة</label>
+                    <select id="categoryFilter">
+                        <option value="" data-en="All Categories">جميع الفئات</option>
+                        <option value="guitars" data-en="Guitars">الغيتارات</option>
+                        <option value="keyboards" data-en="Pianos & Keyboards">البيانو والكيبوردات</option>
+                        <option value="drums" data-en="Drums">الطبول</option>
+                        <option value="wind" data-en="Wind Instruments">آلات الهواء</option>
+                        <option value="strings" data-en="Strings">الأوتار</option>
+                        <option value="studio" data-en="Studio Equipment">معدات الاستوديو</option>
+                        <option value="accessories" data-en="Accessories">الملحقات</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label data-en="Sort By">الترتيب</label>
+                    <select id="sortFilter">
+                        <option value="" data-en="Default">الافتراضي</option>
+                        <option value="price-low" data-en="Price: Low to High">السعر: الأقل أولاً</option>
+                        <option value="price-high" data-en="Price: High to Low">السعر: الأكثر أولاً</option>
+                        <option value="rating" data-en="Highest Rating">التقييم الأعلى</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موسيقاتي</h3>
+                    <p data-en="Your trusted store for buying musical instruments at the best prices">متجرك الموثوق لشراء الآلات الموسيقية بأفضل الأسعار</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Quick Links">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                        <li><a href="about.html" data-en="About">من نحن</a></li>
+                        <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Follow Us">تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span data-en="2024 MOSIQATI - All Rights Reserved">2024 موسيقاتي - جميع الحقوق محفوظة</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="app.js"></script>
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+    
+<script>
+        // إعداد منتجات احتياطية
+        let fallbackProducts = [];
+
+        let allProducts = typeof getAllProducts === 'function' ? getAllProducts() : fallbackProducts;
+        if (!allProducts || allProducts.length === 0) allProducts = fallbackProducts;
+        let filteredProducts = [...allProducts];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const currencyToggle = document.getElementById('currencyToggle');
+                if (currencyToggle && typeof app !== 'undefined') {
+                    currencyToggle.textContent = app.currentCurrency;
+                    currencyToggle.addEventListener('click', () => {
+                        const currencies = ['JOD', 'USD', 'EUR', 'SAR'];
+                        const currentIndex = currencies.indexOf(app.currentCurrency);
+                        app.currentCurrency = currencies[(currentIndex + 1) % currencies.length];
+                        localStorage.setItem('currency', app.currentCurrency);
+                        currencyToggle.textContent = app.currentCurrency;
+                        displayProducts();
+                    });
+                }
+                displayProducts();
+            }, 100);
+
+            document.getElementById('searchInput').addEventListener('input', updateStoreProducts);
+            document.getElementById('categoryFilter').addEventListener('change', updateStoreProducts);
+            document.getElementById('sortFilter').addEventListener('change', updateStoreProducts);
+        });
+
+        function formatPriceSafely(price) {
+            if (typeof app !== 'undefined' && app.currencyRates && app.currentCurrency) {
+                const rate = app.currencyRates[app.currentCurrency] || 1;
+                const symbol = app.currencySymbols[app.currentCurrency] || 'JOD';
+                return (price * rate).toFixed(2) + ' ' + symbol;
+            }
+            return price + ' JOD';
+        }
+
+        function getProductName(product) {
+            if (typeof app !== 'undefined' && app.currentLang === 'en') {
+                return product.nameEn || product.name || product.nameAr;
+            }
+            return product.nameAr || product.name || product.nameEn;
+        }
+
+        function updateStoreProducts() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const sortBy = document.getElementById('sortFilter').value;
+
+            filteredProducts = [...allProducts];
+
+            if (searchQuery) {
+                filteredProducts = filteredProducts.filter(p => {
+                    const nameAr = (p.nameAr || p.name || '').toLowerCase();
+                    const nameEn = (p.nameEn || p.name || '').toLowerCase();
+                    return nameAr.includes(searchQuery) || nameEn.includes(searchQuery);
+                });
+            }
+
+            if (category) {
+                filteredProducts = filteredProducts.filter(p => p.category === category);
+            }
+
+            if (sortBy === 'price-low') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filteredProducts.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+            }
+
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <p data-en="No products found">لم يتم العثور على منتجات</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filteredProducts.map(product => {
+                    const name = getProductName(product);
+                    const price = formatPriceSafely(product.price);
+                    const rating = product.rating || 5;
+                    const imageSrc = product.image;
+
+                    return `
+                        <div class="product-card">
+                            <img src="${imageSrc}" alt="${name}" class="product-image">
+                            <div class="product-body">
+                                <span class="product-category" data-en="${product.categoryEn || product.category}">${product.category}</span>
+                                <h3 class="product-name">${name}</h3>
+                                <div class="product-rating">
+                                    <span class="stars">${'⭐'.repeat(Math.round(rating))}</span>
+                                    <span>(${rating}/5)</span>
+                                </div>
+                                <div class="product-price">${price}</div>
+                                <div class="product-actions">
+                                    <button class="action-primary" onclick="window.location.href='product-details.html?id=${product.id}'">
+                                        <span data-en="View Details">التفاصيل</span>
+                                    </button>
+                                    <button class="action-secondary" onclick="alert('تمت الإضافة للسلة بنجاح!')">
+                                        <span data-en="Add to Cart">أضف للسلة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (typeof app !== 'undefined' && typeof app.applyLanguage === 'function') {
+                app.applyLanguage();
+            }
+        }
+    </script>
+</body>
+</html>

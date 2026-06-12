@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - موسيقاتي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="modern-styles.css">
+
+    <style>
+        [data-theme="dark"] body, 
+        [data-theme="dark"] .contact-section {
+            background-color: var(--bg-color, #121212) !important;
+        }
+        [data-theme="dark"] .contact-form-wrapper,
+        [data-theme="dark"] .contact-info-wrapper,
+        [data-theme="dark"] .contact-info,
+        [data-theme="dark"] .social-media,
+        [data-theme="dark"] .faq-item,
+        [data-theme="dark"] .faq-question,
+        [data-theme="dark"] .faq-answer {
+            background-color: var(--card-bg, #1e1e1e) !important;
+            border-color: #333 !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+        }
+        [data-theme="dark"] input,
+        [data-theme="dark"] select,
+        [data-theme="dark"] textarea {
+            background-color: #2a2a2a !important;
+            color: #ffffff !important;
+            border: 1px solid #555 !important;
+        }
+        [data-theme="dark"] h1,
+        [data-theme="dark"] h2,
+        [data-theme="dark"] h3,
+        [data-theme="dark"] p,
+        [data-theme="dark"] label,
+        [data-theme="dark"] .subtitle,
+        [data-theme="dark"] .faq-toggle {
+            color: var(--text-color, #ffffff) !important;
+        }
+        [data-theme="dark"] .contact-info a {
+            color: #4da3ff !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 موسيقاتي</h1>
+                <p class="tagline">منصة متخصصة في الآلات الموسيقية</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" data-en="Store">المتجر</a></li>
+                <li><a href="gifts.html" data-en="Gifts & Offers">الهدايا و العروض</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="about.html" data-en="About">من نحن</a></li>
+                <li><a href="contact.html" class="active" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
+                <button class="lang-toggle" id="langToggle" title="تغيير اللغة">EN</button>
+                <button class="currency-toggle" id="currencyToggle" title="تغيير العملة">JOD</button>
+                <a href="favorites.html" class="favorites-btn" title="المفضلة">
+                    <span class="heart-icon">♡</span>
+                    <span class="badge" id="favCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="contact-section">
+        <div class="container">
+            <h1 data-en="Contact Us">تواصل معنا</h1>
+            <p class="subtitle" data-en="We are here to answer all your questions">نحن هنا للإجابة على جميع أسئلتك</p>
+
+            <div class="contact-content">
+                <div class="contact-form-wrapper">
+                    <h2 data-en="Send Us a Message">أرسل لنا رسالة</h2>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-en="Full Name *">الاسم الكامل *</label>
+                            <!-- تنبيه الاسم مترجم -->
+                            <input type="text" id="name" name="name" required minlength="2" title="يجب ألا يقل الاسم عن حرفين" data-en-title="Name must be at least 2 characters">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-en="Email Address *">البريد الإلكتروني *</label>
+                            <!-- تنبيه الإيميل مترجم -->
+                            <input type="email" id="email" name="email" required title="يجب أن يحتوي البريد الإلكتروني على علامة @" data-en-title="Email must contain the @ symbol">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" data-en="Phone Number">رقم الهاتف</label>
+                            <!-- تنبيه الهاتف مترجم -->
+                            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" title="يجب أن يحتوي رقم الهاتف على 10 أرقام بالضبط" data-en-title="Phone number must be exactly 10 digits">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" data-en="Subject *">الموضوع *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="" data-en="Select Subject">اختر الموضوع</option>
+                                <option value="general" data-en="General Inquiry">استفسار عام</option>
+                                <option value="products" data-en="Product Inquiry">استفسار عن المنتجات</option>
+                                <option value="order" data-en="Order Inquiry">استفسار عن الطلب</option>
+                                <option value="delivery" data-en="Delivery Inquiry">استفسار عن التوصيل</option>
+                                <option value="support" data-en="Technical Support">طلب دعم فني</option>
+                                <option value="feedback" data-en="Feedback & Suggestions">ملاحظات واقتراحات</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" data-en="Message *">الرسالة *</label>
+                            <textarea id="message" name="message" rows="6" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" data-en="Send Message">أرسل الرسالة</button>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+
+                <div class="contact-info-wrapper">
+                    <h2 data-en="Contact Information">معلومات التواصل</h2>
+                    
+                    <div class="contact-info">
+                        <h3 data-en="📍 Address">📍 العنوان</h3>
+                        <p data-en="Amman, Jordan">عمّان، الأردن</p>
+                        <p data-en="Queen Rania Street, Downtown">شارع الملكة رانيا، البلد</p>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3 data-en="📞 Phone">📞 الهاتف</h3>
+                        <p><a href="tel:+962796123456">+962 (0) 79 6123456</a></p>
+                        <p><a href="tel:+962686123456">+962 (0) 6 8 6123456</a></p>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3 data-en="✉️ Email">✉️ البريد الإلكتروني</h3>
+                        <p><a href="mailto:info@mosiqati.com">info@mosiqati.com</a></p>
+                        <p><a href="mailto:support@mosiqati.com">support@mosiqati.com</a></p>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3 data-en="🕐 Working Hours">🕐 ساعات العمل</h3>
+                        <p data-en="Sat - Thu: 10:00 AM - 8:00 PM">السبت - الخميس: 10:00 AM - 8:00 PM</p>
+                        <p data-en="Friday: 2:00 PM - 8:00 PM">الجمعة: 2:00 PM - 8:00 PM</p>
+                        <p data-en="Sunday: Closed">الأحد: مغلق</p>
+                    </div>
+
+                    <div class="social-media">
+                        <h3 data-en="Follow us on social media">تابعنا على وسائل التواصل</h3>
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/mosiqati" target="_blank" class="social-btn">
+                                <span>f</span> Facebook
+                            </a>
+                            <a href="https://www.instagram.com/mosiqati" target="_blank" class="social-btn">
+                                <span>📷</span> Instagram
+                            </a>
+                            <a href="https://www.twitter.com/mosiqati" target="_blank" class="social-btn">
+                                <span>𝕏</span> Twitter
+                            </a>
+                            <a href="https://wa.me/962796123456" target="_blank" class="social-btn">
+                                <span>💬</span> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h2 data-en="Frequently Asked Questions">الأسئلة الشائعة</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3 data-en="How can I order from MOSIQATI?">كيف يمكنني الطلب من موسيقاتي؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-en="You can order by visiting our online store, searching for the desired product, adding it to the cart, and proceeding with payment. You can also contact our team directly for assistance.">يمكنك الطلب عن طريق زيارة متجرنا الإلكتروني والبحث عن المنتج المطلوب، ثم إضافته للسلة والمتابعة مع الدفع. كما يمكنك التواصل مع فريقنا مباشرة للمساعدة.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3 data-en="Are all products guaranteed?">هل جميع المنتجات مضمونة؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-en="Yes, all our products are 100% guaranteed and authentic. Each product comes with a warranty certificate from the manufacturer.">نعم، جميع منتجاتنا مضمونة 100% وأصلية. كل منتج يأتي مع شهادة ضمان من الشركة المصنعة.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3 data-en="How much are the delivery costs?">كم تكاليف التوصيل؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-en="Delivery is free for purchases over 100 JOD. For smaller purchases, the delivery cost is 5 JOD.">التوصيل مجاني على المشتريات فوق 100 دينار أردني. للمشتريات الأقل، تكلفة التوصيل 5 دنانير.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3 data-en="What is the expected delivery time?">كم المدة المتوقعة للتوصيل؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-en="In main areas of Amman, delivery takes 24-48 hours. Remote areas may take 3-5 working days.">في المناطق الرئيسية بعمّان، التوصيل يتم خلال 24-48 ساعة. في المناطق البعيدة قد يستغرق 3-5 أيام عمل.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3 data-en="Can I return a product?">هل يمكنني استرجاع المنتج؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-en="Yes, you can return any product within 30 days of purchase, provided the product is in its original condition.">نعم، يمكنك استرجاع أي منتج خلال 30 يوم من تاريخ الشراء، شريطة أن يكون المنتج بحالته الأصلية.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3 data-en="Do you provide free technical consultations?">هل توفرون استشارات تقنية مجانية؟</h3>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p data-en="Yes, our specialized team provides free consultations to help you choose the right instrument for your needs.">نعم، فريقنا المتخصص يقدم استشارات مجانية لمساعدتك في اختيار الآلة المناسبة لاحتياجاتك.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موسيقاتي</h3>
+                    <p data-en="Your trusted store for buying musical instruments at the best prices">متجرك الموثوق لشراء الآلات الموسيقية بأفضل الأسعار</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Quick Links">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="store.html" data-en="Store">المتجر</a></li>
+                        <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                        <li><a href="about.html" data-en="About">من نحن</a></li>
+                        <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Follow Us">تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" title="Facebook">f</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="Twitter">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span data-en="2024 MOSIQATI - All Rights Reserved">2026 موسيقاتي - جميع الحقوق محفوظة</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notificationContainer" class="notification-container"></div>
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>

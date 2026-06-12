@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - موسيقاتي</title>
+    <link rel="stylesheet" href="modern-styles.css">
+    <style>
+        .product-details-section { padding: 4rem 0; min-height: 70vh; }
+        .details-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+            background: var(--bg-secondary, #ffffff); padding: 3rem;
+            border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        [data-theme="dark"] .details-container {
+            background: var(--card-bg, #1e1e1e); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .details-image-wrapper {
+            border-radius: 12px; overflow: hidden; display: flex;
+            align-items: center; justify-content: center; background: #f8f9fa;
+        }
+        [data-theme="dark"] .details-image-wrapper { background: #2a2a2a; }
+        .details-image {
+            width: 100%; height: auto; max-height: 500px;
+            object-fit: cover; border-radius: 12px; transition: transform 0.4s ease;
+        }
+        .details-image:hover { transform: scale(1.05); }
+        .details-info { display: flex; flex-direction: column; gap: 1.5rem; justify-content: center; }
+        .details-title { font-size: 2.5rem; color: var(--text-primary); margin: 0; }
+        .details-category {
+            display: inline-block; background: var(--accent-primary, #667eea);
+            color: white; padding: 0.4rem 1.2rem; border-radius: 20px;
+            font-size: 0.95rem; width: fit-content; font-weight: bold;
+        }
+        .details-price { font-size: 2.5rem; font-weight: bold; color: var(--accent-primary, #667eea); }
+        .details-description {
+            font-size: 1.15rem; line-height: 1.8; color: var(--text-secondary);
+            border-top: 1px solid var(--border-color, #eee); padding-top: 1.5rem;
+        }
+        .details-buttons {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;
+        }
+        .btn-action {
+            padding: 1rem; font-size: 1.1rem; font-weight: bold; border-radius: 8px;
+            cursor: pointer; border: none; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .btn-buy { background: #28a745; color: white; }
+        .btn-buy:hover { background: #218838; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(40,167,69,0.3); }
+        
+        .btn-fav { background: #ff4757; color: white; }
+        .btn-fav:hover { background: #ff6b81; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,71,87,0.3); }
+        
+        .btn-inquire { background: transparent; color: var(--text-primary); border: 2px solid var(--border-color, #ccc); }
+        .btn-inquire:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-3px); }
+
+        /* ستايل التقييم بالنجوم */
+        .user-rating-section {
+            background: rgba(102, 126, 234, 0.05); padding: 1.5rem; border-radius: 12px; margin-top: 1rem; border: 1px dashed var(--border-color, #eee);
+        }
+        .star-rating-input { display: flex; gap: 0.5rem; font-size: 2.5rem; color: #ccc; cursor: pointer; direction: ltr; justify-content: flex-end; }
+        .star-rating-input span { transition: transform 0.2s; }
+        .star-rating-input span:hover { transform: scale(1.2); }
+        .star-rating-input span.active { color: #f1c40f; }
+        .rating-message { margin-top: 10px; font-weight: bold; font-size: 1.1rem; }
+
+        @media (max-width: 900px) { .details-container { grid-template-columns: 1fr; padding: 2rem; } }
+        @media (max-width: 480px) { .details-buttons { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 موسيقاتي</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" class="active" data-en="Store">المتجر</a></li>
+                <li><a href="gifts.html" data-en="Gifts & Offers">الهدايا و العروض</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="about.html" data-en="About">من نحن</a></li>
+                <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
+                <button class="lang-toggle" id="langToggle" title="تغيير اللغة">EN</button>
+                <button class="currency-toggle" id="currencyToggle" title="تغيير العملة">JOD</button>
+                <a href="favorites.html" class="favorites-btn" title="المفضلة">
+                    <span class="heart-icon">♡</span>
+                    <span class="badge" id="favCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="product-details-section">
+        <div class="container" id="productDetailsContainer"></div>
+    </section>
+
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="app.js"></script>
+    <script src="products-data.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const container = document.getElementById('productDetailsContainer');
+
+            if (!productId) {
+                container.innerHTML = '<h2 style="text-align:center;" data-en="Product not found">عذراً، المنتج غير موجود!</h2>';
+                return;
+            }
+
+            const allProducts = typeof getAllProducts === 'function' ? getAllProducts() : [];
+            const product = allProducts.find(p => p.id === productId);
+
+            if (!product) {
+                container.innerHTML = '<h2 style="text-align:center;" data-en="Product not found">عذراً، المنتج غير موجود!</h2>';
+                return;
+            }
+
+            let priceDisplay = product.price + ' JOD';
+            if (typeof app !== 'undefined' && app.currencyRates && app.currentCurrency) {
+                const rate = app.currencyRates[app.currentCurrency] || 1;
+                const symbol = app.currencySymbols[app.currentCurrency] || 'JOD';
+                priceDisplay = (product.price * rate).toFixed(2) + ' ' + symbol;
+            }
+
+            const lang = (typeof app !== 'undefined') ? app.currentLang : 'ar';
+            const name = lang === 'en' ? (product.nameEn || product.nameAr) : (product.nameAr || product.nameEn);
+            const description = lang === 'en' ? (product.descriptionEn || product.descriptionAr) : (product.descriptionAr || product.descriptionEn);
+            
+            // تحقق إذا كان المنتج موجود أصلاً بالمفضلة
+            const favs = JSON.parse(localStorage.getItem('favorites')) || [];
+            const isFav = favs.includes(product.id);
+            const favBtnText = isFav ? (lang === 'en' ? 'In Favorites' : 'موجود بالمفضلة') : (lang === 'en' ? 'Add to Favorites' : 'للمفضلة');
+            const favBtnStyle = isFav ? 'background: #ccc; color: #333; cursor: not-allowed;' : '';
+
+            container.innerHTML = `
+                <div class="details-container">
+                    <div class="details-image-wrapper">
+                        <img src="${product.image}" alt="${name}" class="details-image">
+                    </div>
+                    <div class="details-info">
+                        <span class="details-category" data-en="${product.categoryEn || product.category}">${product.category}</span>
+                        <h1 class="details-title">${name}</h1>
+                        <div class="details-price">${priceDisplay}</div>
+                        <p class="details-description">${description}</p>
+                        
+                        <div class="details-buttons">
+                            <button class="btn-action btn-buy" onclick="alert('جاري تحويلك لصفحة الدفع...')">
+                                💳 <span data-en="Buy Now">طلب شراء</span>
+                            </button>
+                            
+                            <button class="btn-action btn-fav" id="favBtn" style="${favBtnStyle}" onclick="addThisToFav('${product.id}', this)" ${isFav ? 'disabled' : ''}>
+                                ❤️ <span data-en="${isFav ? 'In Favorites' : 'Add to Favorites'}">${favBtnText}</span>
+                            </button>
+                            
+                            <button class="btn-action btn-inquire" style="grid-column: 1 / -1;" onclick="window.location.href='contact.html?subject=products&ref=${product.id}'">
+                                💬 <span data-en="Inquire About Product">استفسار عن المنتج</span>
+                            </button>
+                        </div>
+
+                        <div class="user-rating-section">
+                            <h3 data-en="Rate this product:">قيّم هذا المنتج:</h3>
+                            <div class="star-rating-input">
+                                <span data-value="5">★</span>
+                                <span data-value="4">★</span>
+                                <span data-value="3">★</span>
+                                <span data-value="2">★</span>
+                                <span data-value="1">★</span>
+                            </div>
+                            <div id="ratingMessage" class="rating-message"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // برمجة نجوم التقييم
+            const stars = document.querySelectorAll('.star-rating-input span');
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const ratingValue = this.getAttribute('data-value');
+                    
+                    // تلوين النجوم
+                    stars.forEach(s => {
+                        if (s.getAttribute('data-value') <= ratingValue) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+
+                    // إظهار رسالة الشكر
+                    const msg = document.getElementById('ratingMessage');
+                    const textAr = `شكراً لك! لقد قمت بتقييم المنتج بـ ${ratingValue} من 5 نجوم. ⭐`;
+                    const textEn = `Thank you! You rated this ${ratingValue} out of 5 stars. ⭐`;
+                    msg.textContent = (typeof app !== 'undefined' && app.currentLang === 'en') ? textEn : textAr;
+                    msg.style.color = '#28a745';
+                });
+            });
+
+            if (typeof app !== 'undefined' && typeof app.applyLanguage === 'function') {
+                app.applyLanguage();
+            }
+        });
+
+        // دالة إضافة للمفضلة
+        function addThisToFav(id, btn) {
+            let favs = JSON.parse(localStorage.getItem('favorites')) || [];
+            if (!favs.includes(id)) {
+                favs.push(id);
+                localStorage.setItem('favorites', JSON.stringify(favs));
+                
+                // تحديث العداد بالنافبار
+                if (typeof app !== 'undefined') {
+                    app.favorites = favs;
+                    app.updateFavoritesCount();
+                }
+
+                // تغيير شكل الزر
+                btn.style.background = '#ccc';
+                btn.style.color = '#333';
+                btn.style.cursor = 'not-allowed';
+                btn.disabled = true;
+                btn.innerHTML = `❤️ <span data-en="In Favorites">${typeof app !== 'undefined' && app.currentLang === 'en' ? 'In Favorites' : 'موجود بالمفضلة'}</span>`;
+                
+                alert('تمت الإضافة إلى المفضلة بنجاح!');
+            }
+        }
+    </script>
+</body>
+</html>

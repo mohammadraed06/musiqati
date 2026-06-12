@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="light"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهدايا والعروض - موسيقاتي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="modern-styles.css">
+    
+    <style>
+        [data-theme="dark"] body, 
+        [data-theme="dark"] .gifts-section {
+            background-color: var(--bg-color, #121212) !important;
+        }
+        [data-theme="dark"] .offer-card,
+        [data-theme="dark"] .bundle-card,
+        [data-theme="dark"] .accessory-item,
+        [data-theme="dark"] .coupon {
+            background-color: var(--card-bg, #1e1e1e) !important;
+            border: 1px solid #333 !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+        }
+        [data-theme="dark"] .gifts-section h1,
+        [data-theme="dark"] .gifts-section h2,
+        [data-theme="dark"] .offer-card h3,
+        [data-theme="dark"] .bundle-card h3,
+        [data-theme="dark"] .accessory-item h3,
+        [data-theme="dark"] p,
+        [data-theme="dark"] li,
+        [data-theme="dark"] .subtitle {
+            color: var(--text-color, #ffffff) !important;
+        }
+        [data-theme="dark"] .original-price {
+            color: #aaa !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 موسيقاتي</h1>
+                <p class="tagline">منصة متخصصة في الآلات الموسيقية</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" data-en="Store">المتجر</a></li>
+                <li><a href="gifts.html" class="active" data-en="Gifts & Offers">الهدايا و العروض</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="about.html" data-en="About">من نحن</a></li>
+                <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
+                <button class="lang-toggle" id="langToggle" title="تغيير اللغة">EN</button>
+                <button class="currency-toggle" id="currencyToggle" title="تغيير العملة">JOD</button>
+                <a href="favorites.html" class="favorites-btn" title="المفضلة">
+                    <span class="heart-icon">♡</span>
+                    <span class="badge" id="favCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="gifts-section">
+        <div class="container">
+            <h1 data-en="Special Gifts & Offers">الهدايا والعروض الخاصة</h1>
+            <p class="subtitle" data-en="Choose the perfect gifts and special offers">اختر الهدايا المثالية والعروض المميزة</p>
+
+            <div class="offers-section">
+                <h2 data-en="This Week's Special Offers">العروض المميزة هذا الأسبوع</h2>
+                <div class="offers-grid">
+                    <div class="offer-card">
+                        <div class="discount-badge">-20%</div>
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400&h=300&fit=crop" alt="عرض" loading="lazy">
+                        <h3 data-en="Special Guitar Bundle">حزمة الغيتار الخاصة</h3>
+                        <p class="original-price" data-en="300 JOD">300 دينار</p>
+                        <p class="discounted-price" data-en="240 JOD">240 دينار</p>
+                        <p data-en="Guitar + Bag + Extra Strings">غيتار + حقيبة + أوتار إضافية</p>
+                        <button class="btn btn-primary" data-en="Buy Now">اشترِ الآن</button>
+                    </div>
+
+                    <div class="offer-card">
+                        <div class="discount-badge">-15%</div>
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=300&fit=crop" alt="عرض" loading="lazy">
+                        <h3 data-en="Complete Drum Kit">باقة الطبول الكاملة</h3>
+                        <p class="original-price" data-en="900 JOD">900 دينار</p>
+                        <p class="discounted-price" data-en="765 JOD">765 دينار</p>
+                        <p data-en="Drum Set + Stand + Sticks">طقم طبول + حامل + عصي</p>
+                        <button class="btn btn-primary" data-en="Buy Now">اشترِ الآن</button>
+                    </div>
+
+                    <div class="offer-card">
+                        <div class="discount-badge">-25%</div>
+                        <img src="https://images.unsplash.com/photo-1519412666065-38008290ca80?w=400&h=300&fit=crop" alt="عرض" loading="lazy">
+                        <h3 data-en="Premium Keyboard">كيبورد موسيقي متميز</h3>
+                        <p class="original-price" data-en="700 JOD">700 دينار</p>
+                        <p class="discounted-price" data-en="525 JOD">525 دينار</p>
+                        <p data-en="88-Key Keyboard + Bench + Stand">كيبورد 88 مفتاح + مقاعد + حامل</p>
+                        <button class="btn btn-primary" data-en="Buy Now">اشترِ الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bundles-section">
+                <h2 data-en="Gift Bundles">باقات الهدايا</h2>
+                <div class="bundles-grid">
+                    <div class="bundle-card">
+                        <div class="gift-icon">🎁</div>
+                        <h3 data-en="Beginner's Bundle">باقة المبتدئين</h3>
+                        <ul>
+                            <li data-en="Professional Guitar">غيتار احترافي</li>
+                            <li data-en="Protection Bag">حقيبة حماية</li>
+                            <li data-en="Strings Set">مجموعة أوتار</li>
+                            <li data-en="Music Learning Book">كتاب تعليم الموسيقى</li>
+                        </ul>
+                        <p class="price" data-en="350 JOD">350 دينار</p>
+                        <button class="btn btn-secondary" data-en="Add to Cart">أضف للسلة</button>
+                    </div>
+
+                    <div class="bundle-card featured">
+                        <div class="gift-icon">💎</div>
+                        <h3 data-en="Pro Bundle">باقة المحترفين</h3>
+                        <ul>
+                            <li data-en="88-Key Keyboard">كيبورد 88 مفتاح</li>
+                            <li data-en="Professional Speaker">مكبر صوت احترافي</li>
+                            <li data-en="Condenser Microphone">ميكروفون مكثف</li>
+                            <li data-en="Music Stand & Clip">حامل موسيقى ومشبك</li>
+                        </ul>
+                        <p class="price" data-en="1500 JOD">1500 دينار</p>
+                        <button class="btn btn-primary" data-en="Add to Cart">أضف للسلة</button>
+                    </div>
+
+                    <div class="bundle-card">
+                        <div class="gift-icon">🎸</div>
+                        <h3 data-en="Guitarist Bundle">باقة العازف</h3>
+                        <ul>
+                            <li data-en="Electric Guitar">غيتار كهربائي</li>
+                            <li data-en="Amplifier">مضخم صوت</li>
+                            <li data-en="Professional Cables">وصلات احترافية</li>
+                            <li data-en="Guitar Stand">حامل جيتار</li>
+                        </ul>
+                        <p class="price" data-en="800 JOD">800 دينار</p>
+                        <button class="btn btn-secondary" data-en="Add to Cart">أضف للسلة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accessories-section">
+                <h2 data-en="Accessories">الاكسسوارات والملحقات</h2>
+                <div class="accessories-grid">
+                    <div class="accessory-item">
+                        <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=250&h=250&fit=crop" alt="كيبل" loading="lazy">
+                        <h3 data-en="Pro Audio Cables">كيبلات موسيقية احترافية</h3>
+                        <p data-en="20 JOD">20 دينار</p>
+                    </div>
+                    <div class="accessory-item">
+                        <img src="https://images.unsplash.com/photo-1494793642423-c8655bcb7ee7?w=250&h=250&fit=crop" alt="حامل" loading="lazy">
+                        <h3 data-en="Sturdy Guitar Stand">حامل جيتار قوي</h3>
+                        <p data-en="30 JOD">30 دينار</p>
+                    </div>
+                    <div class="accessory-item">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=250&h=250&fit=crop" alt="أوتار" loading="lazy">
+                        <h3 data-en="Assorted Strings Set">مجموعة أوتار متنوعة</h3>
+                        <p data-en="15 JOD">15 دينار</p>
+                    </div>
+                    <div class="accessory-item">
+                        <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=250&h=250&fit=crop" alt="حقيبة" loading="lazy">
+                        <h3 data-en="Instrument Protection Bag">حقيبة حماية الآلات</h3>
+                        <p data-en="60 JOD">60 دينار</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coupons-section">
+                <h2 data-en="Discount Coupons">كوبونات الخصم</h2>
+                <div class="coupons-list">
+                    <div class="coupon">
+                        <div class="coupon-code">MUSIC20</div>
+                        <div class="coupon-info">
+                            <p data-en="20% off on purchases over 200 JOD">خصم 20% على المشتريات فوق 200 دينار</p>
+                        </div>
+                    </div>
+                    <div class="coupon">
+                        <div class="coupon-code">SUMMER15</div>
+                        <div class="coupon-info">
+                            <p data-en="15% off on all accessories">خصم 15% على جميع الإكسسوارات</p>
+                        </div>
+                    </div>
+                    <div class="coupon">
+                        <div class="coupon-code">VIP30</div>
+                        <div class="coupon-info">
+                            <p data-en="30% discount for new members">خصم 30% للأعضاء الجدد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موسيقاتي</h3>
+                    <p data-en="Your trusted store for buying musical instruments at the best prices">متجرك الموثوق لشراء الآلات الموسيقية بأفضل الأسعار</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Quick Links">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="store.html" data-en="Store">المتجر</a></li>
+                        <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                        <li><a href="about.html" data-en="About">من نحن</a></li>
+                        <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Follow Us">تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" title="Facebook">f</a>
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="Twitter">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span data-en="2024 MOSIQATI - All Rights Reserved">2026 موسيقاتي - جميع الحقوق محفوظة</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notificationContainer" class="notification-container"></div>
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>

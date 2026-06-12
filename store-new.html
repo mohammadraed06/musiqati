@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر - موسيقاتي</title>
+    <link rel="stylesheet" href="modern-styles.css">
+    <style>
+        .store-section {
+            padding: 2rem 0;
+        }
+
+        .store-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .store-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .store-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .control-group input,
+        .control-group select {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            min-height: 2.5rem;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--accent-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            width: fit-content;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .product-rating .stars {
+            color: var(--warning);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .product-actions button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .action-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .action-primary:hover {
+            background: var(--accent-secondary);
+        }
+
+        .action-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .action-secondary:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .store-section h1 {
+                font-size: 2rem;
+            }
+
+            .store-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .product-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 موسيقاتي</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" class="active" data-en="Store">المتجر</a></li>
+                <li><a href="gifts.html" data-en="Gifts & Offers">الهدايا و العروض</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="about.html" data-en="About">من نحن</a></li>
+                <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
+                <button class="lang-toggle" id="langToggle" title="تغيير اللغة">EN</button>
+                <button class="currency-toggle" id="currencyToggle" title="تغيير العملة">JOD</button>
+                <a href="favorites.html" class="favorites-btn" title="المفضلة">
+                    <span class="heart-icon">♡</span>
+                    <span class="badge" id="favCount">0</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Store Section -->
+    <section class="store-section">
+        <div class="container">
+            <h1 data-en="Store">متجر موسيقاتي</h1>
+            <p class="store-subtitle" data-en="Choose from our wide selection">اختر من تشكيلتنا الواسعة</p>
+
+            <!-- Controls -->
+            <div class="store-controls">
+                <div class="control-group">
+                    <label data-en="Search">البحث</label>
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج..." data-en-placeholder="Search product...">
+                </div>
+                <div class="control-group">
+                    <label data-en="Category">الفئة</label>
+                    <select id="categoryFilter">
+                        <option value="">جميع الفئات</option>
+                        <option value="guitars">الغيتارات</option>
+                        <option value="keyboards">البيانو والكيبوردات</option>
+                        <option value="drums">الطبول</option>
+                        <option value="wind">آلات الهواء</option>
+                        <option value="strings">الأوتار</option>
+                        <option value="studio">معدات الاستوديو</option>
+                        <option value="accessories">الملحقات</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label data-en="Sort">الترتيب</label>
+                    <select id="sortFilter">
+                        <option value="">الافتراضي</option>
+                        <option value="price-low">السعر: الأقل أولاً</option>
+                        <option value="price-high">السعر: الأكثر أولاً</option>
+                        <option value="rating">التقييم الأعلى</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موسيقاتي</h3>
+                    <p>متجرك الموثوق لشراء الآلات الموسيقية بأفضل الأسعار</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Quick Links">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                        <li><a href="about.html" data-en="About">من نحن</a></li>
+                        <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Follow Us">تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 موسيقاتي - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="app.js"></script>
+    <script src="products-data.js"></script>
+    <script>
+        let allProducts = getAllProducts();
+        let filteredProducts = [...allProducts];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحديث زر العملة
+            const currencyToggle = document.getElementById('currencyToggle');
+            if (currencyToggle) {
+                currencyToggle.textContent = app.currentCurrency;
+                currencyToggle.addEventListener('click', () => {
+                    app.toggleCurrency();
+                    currencyToggle.textContent = app.currentCurrency;
+                    displayProducts();
+                });
+            }
+
+            // أحداث الفلترة
+            document.getElementById('searchInput').addEventListener('input', filterProducts);
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('sortFilter').addEventListener('change', filterProducts);
+
+            // عرض المنتجات
+            displayProducts();
+        });
+
+        function getProductName(product) {
+            if (app.currentLang === 'ar') return product.nameAr;
+            if (app.currentLang === 'en') return product.nameEn;
+            if (app.currentLang === 'fr') return product.nameFr;
+            return product.nameAr;
+        }
+
+        function filterProducts() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const sortBy = document.getElementById('sortFilter').value;
+
+            filteredProducts = [...allProducts];
+
+            // البحث
+            if (searchQuery) {
+                filteredProducts = filteredProducts.filter(p =>
+                    p.nameAr.toLowerCase().includes(searchQuery) ||
+                    p.nameEn.toLowerCase().includes(searchQuery) ||
+                    p.descriptionAr.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            // التصفية حسب الفئة
+            if (category) {
+                filteredProducts = filteredProducts.filter(p => p.category === category);
+            }
+
+            // الترتيب
+            if (sortBy === 'price-low') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filteredProducts.sort((a, b) => 
+                    (app.getAverageRating(b.id) || b.rating) - (app.getAverageRating(a.id) || a.rating)
+                );
+            }
+
+            displayProducts();
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('productsGrid');
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <p data-en="No products found">لم يتم العثور على منتجات</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredProducts.map(product => {
+                const name = getProductName(product);
+                const price = app.formatPrice(product.price);
+                const rating = app.getAverageRating(product.id) || product.rating;
+
+                return `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${name}" class="product-image">
+                        <div class="product-body">
+                            <span class="product-category">${product.category}</span>
+                            <h3 class="product-name">${name}</h3>
+                            <div class="product-rating">
+                                <span class="stars">${'⭐'.repeat(Math.round(rating))}</span>
+                                <span>(${rating}/5)</span>
+                            </div>
+                            <div class="product-price">${price}</div>
+                            <div class="product-actions">
+                                <button class="action-primary" onclick="goToDetails('${product.id}')">
+                                    <span data-en="View Details">التفاصيل</span>
+                                </button>
+                                <button class="action-secondary" onclick="addToCart('${product.id}', '${name}', ${product.price})">
+                                    <span data-en="Add">أضف</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function goToDetails(productId) {
+            window.location.href = `product-details.html?id=${productId}`;
+        }
+
+        function addToCart(productId, name, price) {
+            if (app) {
+                app.addToCart(productId, name, price);
+            }
+        }
+    </script>
+</body>
+</html>

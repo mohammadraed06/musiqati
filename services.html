@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - موسيقاتي</title>
+    <link rel="stylesheet" href="modern-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎵 موسيقاتي</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="store.html" data-en="Store">المتجر</a></li>
+                <li><a href="gifts.html" data-en="Gifts & Offers">الهدايا و العروض</a></li>
+                <li><a href="services.html" class="active" data-en="Services">الخدمات</a></li>
+                <li><a href="about.html" data-en="About">من نحن</a></li>
+                <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">🌙</button>
+                <button class="lang-toggle" id="langToggle" title="تغيير اللغة">EN</button>
+                <a href="favorites.html" class="favorites-btn">
+                    <span class="heart-icon">♡</span>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h1 data-en="Our Services">خدماتنا المتخصصة</h1>
+            <p class="services-subtitle" data-en="Professional services for musicians">خدمات احترافية متخصصة للموسيقيين والمحترفين</p>
+
+            <div class="services-grid">
+                <!-- Maintenance Service -->
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3 data-en="Maintenance & Repair">الصيانة والإصلاح</h3>
+                    <p data-en="Professional maintenance for all musical instruments">خدمات صيانة احترافية لجميع الآلات الموسيقية</p>
+                    <ul>
+                        <li data-en="Guitar tuning">معايرة الغيتار والعود</li>
+                        <li data-en="Piano maintenance">صيانة البيانو والكيبوردات</li>
+                        <li data-en="Drum repair">إصلاح الطبول والآلات الإيقاعية</li>
+                        <li data-en="Studio equipment">معدات الاستوديو</li>
+                    </ul>
+                    <p class="service-price" data-en="Starting from: 50 JOD">من 50 دينار</p>
+                    <button class="btn btn-secondary" onclick="bookService('maintenance')">احجز الآن</button>
+                </div>
+
+                <!-- Technical Consultation -->
+                <div class="service-card">
+                    <div class="service-icon">👨‍💼</div>
+                    <h3 data-en="Technical Consultation">الاستشارات الفنية</h3>
+                    <p data-en="Expert advice for choosing the right instrument">استشارات متخصصة في اختيار الآلة المناسبة</p>
+                    <ul>
+                        <li data-en="Instrument selection">اختيار الآلة المناسبة</li>
+                        <li data-en="Budget planning">تخطيط الميزانية</li>
+                        <li data-en="Performance advice">نصائح الأداء</li>
+                        <li data-en="Studio setup">إعداد الاستوديو</li>
+                    </ul>
+                    <p class="service-price" data-en="Starting from: 30 JOD">من 30 دينار</p>
+                    <button class="btn btn-secondary" onclick="bookService('consultation')">احجز الآن</button>
+                </div>
+
+                <!-- Training & Lessons -->
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3 data-en="Training & Lessons">الدروس والتدريب</h3>
+                    <p data-en="Professional training from experienced musicians">دروس احترافية من موسيقيين متخصصين</p>
+                    <ul>
+                        <li data-en="Individual lessons">دروس فردية</li>
+                        <li data-en="Group classes">دروس جماعية</li>
+                        <li data-en="Advanced techniques">تقنيات متقدمة</li>
+                        <li data-en="Online classes">دروس أونلاين</li>
+                    </ul>
+                    <p class="service-price" data-en="Starting from: 60 JOD">من 60 دينار</p>
+                    <button class="btn btn-secondary" onclick="bookService('training')">احجز الآن</button>
+                </div>
+
+                <!-- Rental Service -->
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3 data-en="Rental Service">خدمة الإيجار</h3>
+                    <p data-en="Rent instruments for events and occasions">استئجار آلات موسيقية للعروض والمناسبات</p>
+                    <ul>
+                        <li data-en="Short-term rental">إيجار قصير الأجل</li>
+                        <li data-en="Long-term rental">إيجار طويل الأجل</li>
+                        <li data-en="Event rental">إيجار للعروض</li>
+                        <li data-en="Equipment included">معدات محمول</li>
+                    </ul>
+                    <p class="service-price" data-en="Starting from: 25 JOD">من 25 دينار</p>
+                    <button class="btn btn-secondary" onclick="bookService('rental')">احجز الآن</button>
+                </div>
+
+                <!-- Delivery & Setup -->
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3 data-en="Delivery & Installation">التوصيل والتركيب</h3>
+                    <p data-en="Fast and safe delivery with professional installation">توصيل سريع وآمن مع تركيب احترافي</p>
+                    <ul>
+                        <li data-en="Free delivery">توصيل مجاني</li>
+                        <li data-en="Professional installation">تركيب احترافي</li>
+                        <li data-en="Assembly service">خدمة التجميع</li>
+                        <li data-en="Calibration">المعايرة والاختبار</li>
+                    </ul>
+                    <p class="service-price" data-en="Starting from: 15 JOD">من 15 دينار</p>
+                    <button class="btn btn-secondary" onclick="bookService('delivery')">احجز الآن</button>
+                </div>
+
+                <!-- Extended Warranty -->
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3 data-en="Extended Warranty">الضمان الموسع</h3>
+                    <p data-en="Extended protection plans for your instruments">خطط حماية موسعة لآلاتك الموسيقية</p>
+                    <ul>
+                        <li data-en="2-year warranty">ضمان سنتين</li>
+                        <li data-en="Accident protection">حماية من الحوادث</li>
+                        <li data-en="Free repairs">إصلاحات مجانية</li>
+                        <li data-en="Replacement option">خيار الاستبدال</li>
+                    </ul>
+                    <p class="service-price" data-en="Starting from: 40 JOD">من 40 دينار</p>
+                    <button class="btn btn-secondary" onclick="bookService('warranty')">احجز الآن</button>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div id="bookingForm" class="booking-form-container" style="display: none;">
+                <div class="booking-form">
+                    <button class="close-btn" onclick="closeBooking()">✕</button>
+                    <h2 data-en="Book a Service">احجز خدمة</h2>
+                    <form id="serviceForm">
+                        <div class="form-group">
+                            <label data-en="Service Type">نوع الخدمة</label>
+                            <input type="text" id="serviceType" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Your Name">اسمك الكامل</label>
+                            <input type="text" id="clientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Phone Number">رقم الهاتف</label>
+                            <input type="tel" id="clientPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Email">البريد الإلكتروني</label>
+                            <input type="email" id="clientEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Date">التاريخ المطلوب</label>
+                            <input type="date" id="serviceDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-en="Details">التفاصيل الإضافية</label>
+                            <textarea id="serviceDetails" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">تأكيد الحجز</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موسيقاتي</h3>
+                    <p>متجرك الموثوق لشراء الآلات الموسيقية بأفضل الأسعار</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Quick Links">روابط سريعة</h3>
+                    <ul>
+                        <li><a href="store.html" data-en="Store">المتجر</a></li>
+                        <li><a href="about.html" data-en="About">من نحن</a></li>
+                        <li><a href="contact.html" data-en="Contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-en="Follow Us">تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 موسيقاتي - جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <style>
+        .services-section {
+            padding: 3rem 0;
+        }
+
+        .services-section h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .services-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 35px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .service-card > p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .service-card li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .service-price {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .booking-form-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .booking-form {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: inherit;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+    </style>
+
+    <script src="app.js"></script>
+    <script>
+        function bookService(serviceType) {
+            const form = document.getElementById('bookingForm');
+            const typeInput = document.getElementById('serviceType');
+            
+            const serviceNames = {
+                'maintenance': app.currentLang === 'ar' ? 'الصيانة والإصلاح' : 'Maintenance & Repair',
+                'consultation': app.currentLang === 'ar' ? 'الاستشارات الفنية' : 'Technical Consultation',
+                'training': app.currentLang === 'ar' ? 'الدروس والتدريب' : 'Training & Lessons',
+                'rental': app.currentLang === 'ar' ? 'خدمة الإيجار' : 'Rental Service',
+                'delivery': app.currentLang === 'ar' ? 'التوصيل والتركيب' : 'Delivery & Installation',
+                'warranty': app.currentLang === 'ar' ? 'الضمان الموسع' : 'Extended Warranty'
+            };
+            
+            typeInput.value = serviceNames[serviceType] || serviceType;
+            form.style.display = 'flex';
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingForm').style.display = 'none';
+        }
+
+        document.getElementById('serviceForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (app) {
+                app.showNotification(
+                    app.currentLang === 'ar' 
+                        ? 'تم حفظ حجزك! سنتصل بك قريباً' 
+                        : 'Booking saved! We will contact you soon',
+                    'success'
+                );
+                document.getElementById('serviceForm').reset();
+                closeBooking();
+            }
+        });
+
+        document.getElementById('bookingForm').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('bookingForm')) {
+                closeBooking();
+            }
+        });
+    </script>
+</body>
+</html>
